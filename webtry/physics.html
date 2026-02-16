@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WASSCE Physics Full CBT</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:20px;}
+h1{text-align:center;}
+.section{background:white;padding:15px;margin:20px 0;border-radius:8px;box-shadow:0 0 5px rgba(0,0,0,0.1);}
+#timer{font-size:20px;color:red;font-weight:bold;text-align:right;}
+.question{margin-bottom:15px;}
+textarea{width:100%;height:100px;margin-top:5px;}
+button{padding:10px 20px;font-size:16px;background:#007bff;color:white;border:none;border-radius:5px;cursor:pointer;}
+button:hover{background:#0056b3;}
+#result{font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<h1>WASSCE PHYSICS CBT (Complete Test)</h1>
+<div id="timer">Time Left: 60:00</div>
+
+<div class="section">
+<h2>SECTION A: Objective (50 Questions)</h2>
+<div id="objective"></div>
+</div>
+
+<div class="section">
+<h2>SECTION B: Theory (Answer any 2)</h2>
+<p><strong>1.</strong> State Newton’s Three Laws of Motion and solve: A 4kg body accelerates at 3m/s². Find the force.</p>
+<textarea></textarea>
+
+<p><strong>2.</strong> Define Ohm’s Law. A 6Ω resistor carries 3A. Calculate the voltage.</p>
+<textarea></textarea>
+
+<p><strong>3.</strong> Define SHM. Derive T in terms of frequency f.</p>
+<textarea></textarea>
+</div>
+
+<div class="section">
+<h2>SECTION C: Practical Simulation</h2>
+<p>A pendulum of length 0.8m makes 15 oscillations in 30s.</p>
+<p>(a) Calculate period T.<br>
+(b) Calculate g using g = 4π²L / T².</p>
+<textarea></textarea>
+</div>
+
+<button onclick="submitExam()">Submit Exam</button>
+<div id="result"></div>
+
+<script>
+
+
+let questions=[
+
+{question:"1. SI unit of force:",options:["Newton","Joule","Watt","Pascal"],answer:"Newton"},
+{question:"2. SI unit of work:",options:["Joule","Newton","Pascal","Volt"],answer:"Joule"},
+{question:"3. SI unit of power:",options:["Watt","Joule","Newton","Volt"],answer:"Watt"},
+{question:"4. Acceleration due to gravity:",options:["9.8 m/s²","10 m/s²","8 m/s²","9 m/s"],answer:"9.8 m/s²"},
+{question:"5. Ohm’s law:",options:["V=IR","P=VI","F=ma","E=mc²"],answer:"V=IR"},
+{question:"6. Resistance unit:",options:["Ohm","Volt","Ampere","Coulomb"],answer:"Ohm"},
+{question:"7. Density formula:",options:["Mass/Volume","Mass×Volume","Volume/Mass","Force/Area"],answer:"Mass/Volume"},
+{question:"8. Pressure formula:",options:["Force/Area","Mass×Gravity","Energy/Time","Volume/Mass"],answer:"Force/Area"},
+{question:"9. Kinetic energy:",options:["1/2 mv²","mgh","mv","ma"],answer:"1/2 mv²"},
+{question:"10. Potential energy:",options:["mgh","1/2 mv²","mv","ma"],answer:"mgh"},
+
+{question:"11. Momentum formula:",options:["mv","ma","mgh","1/2mv²"],answer:"mv"},
+{question:"12. Unit of momentum:",options:["kg·m/s","Newton","Joule","Pascal"],answer:"kg·m/s"},
+{question:"13. Frequency unit:",options:["Hertz","Newton","Volt","Joule"],answer:"Hertz"},
+{question:"14. Wave speed:",options:["v=fλ","v=λ/f","v=f²","v=f+λ"],answer:"v=fλ"},
+{question:"15. Current formula:",options:["I=Q/t","V=IR","F=ma","P=VI"],answer:"I=Q/t"},
+
+{question:"16. Charge unit:",options:["Coulomb","Ampere","Volt","Ohm"],answer:"Coulomb"},
+{question:"17. Power formula:",options:["Work/time","Force×distance","Mass×acceleration","Energy×time"],answer:"Work/time"},
+{question:"18. Unit of pressure:",options:["Pascal","Newton","Joule","Watt"],answer:"Pascal"},
+{question:"19. Hooke’s law:",options:["F=kx","F=ma","P=VI","E=mc²"],answer:"F=kx"},
+{question:"20. Lens formula:",options:["1/f=1/u+1/v","f=u+v","f=uv","f=u-v"],answer:"1/f=1/u+1/v"},
+
+{question:"21. Reflection law:",options:["i=r","i≠r","i+r=90","i=90"],answer:"i=r"},
+{question:"22. Speed of light:",options:["3×10⁸ m/s","3×10⁶","3×10⁷","3×10⁵"],answer:"3×10⁸ m/s"},
+{question:"23. Unit of energy:",options:["Joule","Newton","Watt","Volt"],answer:"Joule"},
+{question:"24. Unit of electric potential:",options:["Volt","Ampere","Ohm","Tesla"],answer:"Volt"},
+{question:"25. Magnetic field unit:",options:["Tesla","Newton","Joule","Volt"],answer:"Tesla"},
+
+{question:"26. Period formula:",options:["T=1/f","T=f","T=2πf","T=f²"],answer:"T=1/f"},
+{question:"27. Buoyant force:",options:["ρVg","ma","mgh","1/2mv²"],answer:"ρVg"},
+{question:"28. Heat capacity unit:",options:["J/K","J","W","N"],answer:"J/K"},
+{question:"29. Ideal gas law:",options:["PV=nRT","P=F/A","V=IR","F=ma"],answer:"PV=nRT"},
+{question:"30. Acceleration formula:",options:["(v-u)/t","d/t","F/m","v²-u²"],answer:"(v-u)/t"},
+
+{question:"31. Work done when F ⟂ d:",options:["0","Fd","F/d","Fd²"],answer:"0"},
+{question:"32. Exothermic process releases:",options:["Heat","Light only","Sound","Mass"],answer:"Heat"},
+{question:"33. Density of water:",options:["1000kg/m³","100kg/m³","10kg/m³","1kg/m³"],answer:"1000kg/m³"},
+{question:"34. Transformer works on:",options:["Electromagnetic induction","Static charge","Resistance","Gravity"],answer:"Electromagnetic induction"},
+{question:"35. Unit of frequency:",options:["Hz","J","N","W"],answer:"Hz"},
+
+{question:"36. SI base unit of mass:",options:["kg","g","mg","ton"],answer:"kg"},
+{question:"37. Centripetal force:",options:["mv²/r","mgh","ma","F/A"],answer:"mv²/r"},
+{question:"38. Refraction caused by:",options:["Change in speed","Change in mass","Change in energy","Change in force"],answer:"Change in speed"},
+{question:"39. Electric power:",options:["P=VI","V=IR","I=Q/t","F=ma"],answer:"P=VI"},
+{question:"40. Unit of resistance:",options:["Ohm","Volt","Ampere","Tesla"],answer:"Ohm"},
+
+{question:"41. Gravitational force formula:",options:["F=Gm₁m₂/r²","F=ma","P=F/A","E=mc²"],answer:"F=Gm₁m₂/r²"},
+{question:"42. Simple harmonic motion example:",options:["Pendulum","Car","Rocket","Fan"],answer:"Pendulum"},
+{question:"43. Unit of magnetic flux:",options:["Weber","Tesla","Volt","Ampere"],answer:"Weber"},
+{question:"44. Thermal expansion increases:",options:["Length","Mass","Weight","Density"],answer:"Length"},
+{question:"45. Unit of time:",options:["Second","Minute","Hour","Day"],answer:"Second"},
+
+{question:"46. Efficiency formula:",options:["Output/Input ×100%","Input/Output","Output-Input","Input+Output"],answer:"Output/Input ×100%"},
+{question:"47. Pressure in fluid:",options:["ρgh","ma","mgh","mv"],answer:"ρgh"},
+{question:"48. Unit of acceleration:",options:["m/s²","m/s","kg","N"],answer:"m/s²"},
+{question:"49. Resistance increases with:",options:["Length","Area","Current","Voltage"],answer:"Length"},
+{question:"50. Unit of capacitance:",options:["Farad","Henry","Ohm","Tesla"],answer:"Farad"}
+
+];
+
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+questions=shuffle(questions);
+
+let container=document.getElementById("objective");
+
+questions.forEach((q,index)=>{
+let options=shuffle([...q.options]);
+container.innerHTML+=`<div class='question'><p><strong>${index+1}.</strong> ${q.question}</p>`;
+options.forEach(option=>{
+container.innerHTML+=`<input type="radio" name="q${index}" value="${option}"> ${option}<br>`;
+});
+container.innerHTML+="</div>";
+});
+
+
+function submitExam(){
+let score=0;
+questions.forEach((q,index)=>{
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+if(selected && selected.value===q.answer){score++;}
+});
+let percent=(score/50)*100;
+document.getElementById("result").innerHTML=
+"Objective Score: "+score+"/50<br>Percentage: "+percent.toFixed(2)+"%<br><br>Theory & Practical graded manually.";
+}
+
+
+let time=60*60;
+let timerDisplay=document.getElementById("timer");
+let countdown=setInterval(()=>{
+let minutes=Math.floor(time/60);
+let seconds=time%60;
+timerDisplay.innerHTML="Time Left: "+minutes+":"+(seconds<10?"0":"")+seconds;
+if(time<=0){
+clearInterval(countdown);
+alert("Time is up! Submitting...");
+submitExam();
+}
+time--;
+},1000);
+
+</script>
+
+</body>
+</html>

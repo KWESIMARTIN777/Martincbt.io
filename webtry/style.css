@@ -1,0 +1,48 @@
+   .topnav{
+            background-color: black;
+            overflow: hidden;
+        }
+        .topnav{
+            float:left;
+            color:aqua;
+            text-align: center;
+            align-items: center;
+            padding:14px 16px;
+            text-decoration:none ;
+            font-size: 17px;
+            }
+            .h2{
+                color: rgb(255, 247, 17);
+                text-align: center;
+                font-size: 100%;
+                background-color:rgba(235, 13, 50, 0.692);
+                border-radius: 12px;
+            }
+                .h1{
+                    color: rgb(234, 255, 0);
+                    background-color: rgba(235, 13, 50, 0.692);
+                padding:15px 16px ;
+                margin: 30px;
+                border-radius:23px ;
+                text-align: center;
+                }
+
+                .p{
+                    font-size: 24px;
+                    color: rgb(255, 255, 255);
+                    text-align: center;
+
+                }
+
+                .body{
+                    background-color: rgb(0, 0, 0);
+                    border-radius:24px
+                }
+
+                .head{
+                    color: rgb(8, 239, 239);
+                    
+                }
+                
+
+            

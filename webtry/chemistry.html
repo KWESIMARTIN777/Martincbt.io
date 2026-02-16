@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WASSCE Chemistry Full CBT</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:20px;}
+h1{text-align:center;}
+.section{background:white;padding:15px;margin:20px 0;border-radius:8px;box-shadow:0 0 5px rgba(0,0,0,0.1);}
+#timer{font-size:20px;color:red;font-weight:bold;text-align:right;}
+.question{margin-bottom:15px;}
+textarea{width:100%;height:100px;margin-top:5px;}
+button{padding:10px 20px;font-size:16px;background:#007bff;color:white;border:none;border-radius:5px;cursor:pointer;}
+button:hover{background:#0056b3;}
+#result{font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<h1>WASSCE CHEMISTRY CBT (Complete Test)</h1>
+<div id="timer">Time Left: 60:00</div>
+
+<div class="section">
+<h2>SECTION A: Objective (50 Questions)</h2>
+<div id="objective"></div>
+</div>
+
+<div class="section">
+<h2>SECTION B: Theory (Answer any 2)</h2>
+<p><strong>1.</strong> Explain the differences between ionic and covalent bonding. Illustrate with examples.</p>
+<textarea></textarea>
+
+<p><strong>2.</strong> (a) Define molarity. (b) Calculate the molarity of a solution with 10g NaOH in 500cm³ water.</p>
+<textarea></textarea>
+
+<p><strong>3.</strong> (a) Explain the process of electrolysis of molten NaCl. (b) Write the reactions at the electrodes.</p>
+<textarea></textarea>
+</div>
+
+<div class="section">
+<h2>SECTION C: Practical Simulation</h2>
+<p>Experiment: Titrate 25cm³ of HCl with 0.1M NaOH using phenolphthalein indicator. It takes 20cm³ NaOH to reach endpoint.</p>
+<p>(a) Calculate the molarity of HCl.<br>
+(b) Show full working.</p>
+<textarea></textarea>
+</div>
+
+<button onclick="submitExam()">Submit Exam</button>
+<div id="result"></div>
+
+<script>
+
+let questions=[
+{question:"1. Atomic number is equal to number of:",options:["Protons","Neutrons","Electrons","Nucleons"],answer:"Protons"},
+{question:"2. Relative molecular mass of H2O:",options:["18","16","20","22"],answer:"18"},
+{question:"3. pH of neutral solution at 25°C:",options:["7","0","14","1"],answer:"7"},
+{question:"4. Avogadro’s number:",options:["6.02×10²³","3×10⁸","1.6×10⁻¹⁹","9.8"],answer:"6.02×10²³"},
+{question:"5. Gas that turns limewater milky:",options:["CO2","O2","N2","H2"],answer:"CO2"},
+{question:"6. Oxidation number of oxygen in H2O:",options:["-2","+2","0","+1"],answer:"-2"},
+{question:"7. Noble gas example:",options:["Neon","Chlorine","Sodium","Oxygen"],answer:"Neon"},
+{question:"8. Boyle’s law relates:",options:["Pressure and Volume","Temperature and Mass","Mass and Density","Force and Area"],answer:"Pressure and Volume"},
+{question:"9. Empirical formula of C2H6:",options:["CH3","CH2","C2H6","C3H6"],answer:"CH3"},
+{question:"10. Catalyst works by:",options:["Lowering activation energy","Being consumed","Increasing temp","Increasing pressure"],answer:"Lowering activation energy"},
+
+{question:"11. Molar mass of H2SO4:",options:["98","96","100","97"],answer:"98"},
+{question:"12. Oxidation is:",options:["Loss of electron","Gain of electron","Gain of proton","Loss of neutron"],answer:"Loss of electron"},
+{question:"13. Acid turns blue litmus:",options:["Red","Green","Yellow","White"],answer:"Red"},
+{question:"14. Base turns red litmus:",options:["Blue","Green","White","Yellow"],answer:"Blue"},
+{question:"15. Neutralization produces:",options:["Salt and water","Salt only","Water only","Gas"],answer:"Salt and water"},
+{question:"16. Strong acid example:",options:["HCl","NaOH","NH3","CO2"],answer:"HCl"},
+{question:"17. Strong base example:",options:["NaOH","NH3","HCl","CO2"],answer:"NaOH"},
+{question:"18. Oxidizing agent:",options:["Gains electrons","Loses electrons","Neutral","Metal"],answer:"Gains electrons"},
+{question:"19. Reducing agent:",options:["Loses electrons","Gains electrons","Neutral","Non-metal"],answer:"Loses electrons"},
+{question:"20. pH less than 7 is:",options:["Acidic","Basic","Neutral","Alkaline"],answer:"Acidic"},
+
+{question:"21. Electrolysis requires:",options:["Battery","Light","Heat","Magnet"],answer:"Battery"},
+{question:"22. Gas produced at cathode in electrolysis of water:",options:["H2","O2","CO2","Cl2"],answer:"H2"},
+{question:"23. Gas produced at anode in electrolysis of water:",options:["O2","H2","CO2","Cl2"],answer:"O2"},
+{question:"24. Relative atomic mass formula:",options:["Sum of isotopic mass × abundance /100","Mass/volume","Mass×volume","Mass×density"],answer:"Sum of isotopic mass × abundance /100"},
+{question:"25. Ideal gas law:",options:["PV=nRT","P=F/A","F=ma","E=mc²"],answer:"PV=nRT"},
+
+{question:"26. Oxidation number of H in H2O:",options:["+1","-1","0","+2"],answer:"+1"},
+{question:"27. Chemical formula of ammonia:",options:["NH3","NH4","NO3","N2H4"],answer:"NH3"},
+{question:"28. Number of moles = mass / ?",options:["Molar mass","Volume","Density","Temperature"],answer:"Molar mass"},
+{question:"29. Gas law PV=nRT applies to:",options:["Ideal gases","Real gases","Liquids","Solids"],answer:"Ideal gases"},
+{question:"30. Boiling point of water at 1 atm:",options:["100°C","90°C","110°C","120°C"],answer:"100°C"},
+
+{question:"31. Mass number = protons + ?",options:["Neutrons","Electrons","Ions","Atoms"],answer:"Neutrons"},
+{question:"32. Isotopes differ in:",options:["Neutrons","Protons","Electrons","Charge"],answer:"Neutrons"},
+{question:"33. Periodic table arranged by:",options:["Atomic number","Mass","Density","State"],answer:"Atomic number"},
+{question:"34. Oxidation number of Cl in Cl2:",options:["0","+1","-1","+2"],answer:"0"},
+{question:"35. Empirical formula of C6H12O6:",options:["CH2O","C6H12O6","CH3O","C2H4O2"],answer:"CH2O"},
+
+{question:"36. Molecular formula of oxygen:",options:["O2","O3","O","O4"],answer:"O2"},
+{question:"37. Hydrogen gas is:",options:["Diatomic","Monoatomic","Triatomic","Compound"],answer:"Diatomic"},
+{question:"38. Energy stored in bonds is:",options:["Chemical energy","Kinetic energy","Light energy","Sound energy"],answer:"Chemical energy"},
+{question:"39. Solute dissolves in:",options:["Solvent","Salt","Acid","Base"],answer:"Solvent"},
+{question:"40. Electrolyte conducts in:",options:["Molten/Liquid","Solid","Gas","Frozen"],answer:"Molten/Liquid"},
+
+{question:"41. Atomic structure discovered by:",options:["Rutherford","Bohr","Einstein","Newton"],answer:"Rutherford"},
+{question:"42. Molar mass of CO2:",options:["44","42","46","48"],answer:"44"},
+{question:"43. Reaction: 2H2 + O2 → ?",options:["2H2O","H2O2","HO2","2HO"],answer:"2H2O"},
+{question:"44. State symbol (aq) means:",options:["Aqueous","Gas","Solid","Liquid"],answer:"Aqueous"},
+{question:"45. Oxidation number of S in H2SO4:",options:["+6","+4","+2","0"],answer:"+6"},
+
+{question:"46. Atomic mass of Na:",options:["23","22","24","20"],answer:"23"},
+{question:"47. Electrolysis of molten NaCl gives:",options:["Na + Cl2","Na2 + Cl","NaCl2","NaCl"],answer:"Na + Cl2"},
+{question:"48. Empirical formula of ethane:",options:["CH3","CH2","C2H6","C2H4"],answer:"CH3"},
+{question:"49. Gas produced when acids react with metals:",options:["H2","O2","CO2","Cl2"],answer:"H2"},
+{question:"50. Indicator for titration:",options:["Phenolphthalein","Methyl orange","Litmus","Bromothymol"],answer:"Phenolphthalein"}
+];
+
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+questions=shuffle(questions);
+
+let container=document.getElementById("objective");
+questions.forEach((q,index)=>{
+let options=shuffle([...q.options]);
+container.innerHTML+=`<div class='question'><p><strong>${index+1}.</strong> ${q.question}</p>`;
+options.forEach(option=>{
+container.innerHTML+=`<input type="radio" name="q${index}" value="${option}"> ${option}<br>`;
+});
+container.innerHTML+="</div>";
+});
+
+
+function submitExam(){
+let score=0;
+questions.forEach((q,index)=>{
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+if(selected && selected.value===q.answer){score++;}
+});
+let percent=(score/50)*100;
+document.getElementById("result").innerHTML=
+"Objective Score: "+score+"/50<br>Percentage: "+percent.toFixed(2)+"%<br><br>Theory & Practical graded manually.";
+}
+
+
+let time=60*60;
+let timerDisplay=document.getElementById("timer");
+let countdown=setInterval(()=>{
+let minutes=Math.floor(time/60);
+let seconds=time%60;
+timerDisplay.innerHTML="Time Left: "+minutes+":"+(seconds<10?"0":"")+seconds;
+if(time<=0){
+clearInterval(countdown);
+alert("Time is up! Submitting...");
+submitExam();
+}
+time--;
+},1000);
+
+</script>
+
+</body>
+</html>
